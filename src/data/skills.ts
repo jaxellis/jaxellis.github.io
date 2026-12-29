@@ -1,54 +1,36 @@
-export interface Skill {
-  id: number;
-  title: string;
-  items: string[];
-}
-
-export const skills: Skill[] = [
+export const skills = [
   {
-    id: 1,
-    title: 'Frontend Development',
+    title: 'Frontend',
     items: [
-      'CSS3',
-      'HTML5',
       'JavaScript',
-      'Markdown',
-      'Next.js',
+      'TypeScript',
       'React',
-      'Responsive Design',
-      'SASS',
+      'Next.js',
+      'HTML5',
+      'CSS3',
+      'Sass',
       'Stylus',
-      'Typescript',
+      'Responsive design',
     ],
   },
   {
-    id: 2,
-    title: 'Backend & Databases',
-    items: ['Golang', 'GraphQL', 'MySQL', 'Python', 'SQL'],
+    title: 'Backend & APIs',
+    items: ['Go', 'Python', 'Node.js', 'SQL', 'MySQL', 'GraphQL', 'REST APIs'],
   },
   {
-    id: 3,
-    title: 'Development Tools',
+    title: 'Tools & workflow',
     items: [
-      'Android Studio',
       'Git',
-      'HeidiSQL',
-      'IntelliJ IDEA',
+      'CI/CD',
       'npm',
       'npx',
       'pnpm',
+      'Markdown',
       'VS Code',
       'Visual Studio',
+      'IntelliJ IDEA',
+      'Android Studio',
+      'HeidiSQL',
     ],
-  },
-  {
-    id: 4,
-    title: 'APIs & Services',
-    items: ['GraphQL', 'REST APIs', 'Web Requests'],
-  },
-  {
-    id: 5,
-    title: 'DevOps & Workflow',
-    items: ['CI/CD'],
   },
 ];

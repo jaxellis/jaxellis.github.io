@@ -1,43 +1,166 @@
-@use '../_mixins' as *;
-
+.all-projects,
+.project-links a,
+summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 520;
+  font-size: 14px;
+  color: var(--secondary);
+  svg {
+    font-size: 18px;
+  }
+}
+.all-projects svg {
+  color: var(--yourcolor);
+}
 .projects-grid {
-  @include grid-responsive(300px);
-  margin-top: 2rem;
-
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.7vw, 26px);
+}
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--grey);
+  background: var(--foreground-color);
+  overflow: hidden;
+  transition: border-color 0.2s;
+  &:hover,
+  &:focus-within {
+    border-color: var(--yourcolordarker);
+  }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+.project-content {
+  padding: clamp(18px, 1.75vw, 26px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  p {
+    color: var(--muted);
+    margin: 12px 0 21px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .tags {
+    margin-top: auto;
+  }
+}
+.project-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  a:first-child::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  svg:last-child {
+    font-size: 15px;
+  }
+  .demo {
+    position: relative;
+    color: var(--yourcolor);
+  }
+  .demo:hover {
+    text-decoration: underline;
+  }
+}
+summary {
+  display: flex;
+  width: fit-content;
+  padding: 10px 14px;
+  margin: 22px auto -10px;
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+details[open] summary {
+  margin-bottom: 18px;
+  svg {
+    transform: rotate(180deg);
+  }
+}
+.repo {
+  display: grid;
+  grid-template-columns: 30% 1fr auto;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--grey);
+  padding-block: 20px;
+  strong {
+    font-weight: 550;
+  }
+  span {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  svg {
+    font-size: 20px;
+  }
+}
+@media (min-width: 761px) {
+  #projects {
+    padding-top: clamp(38px, 5.5vh, 60px);
+  }
+  #projects .section-heading {
+    margin-bottom: 28px;
+  }
+}
+@media (max-width: 1140px) {
+  .project-content .tags {
+    gap: 6px;
+    li {
+      padding-inline: 7px;
+      font-size: 12px;
+    }
+  }
+}
+@media (max-width: 960px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
   .project-card {
-    @include card-style;
-    padding: 1.5rem;
-
-    &:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 5px 15px var(--shadow-color);
-    }
-
-    .tech-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 1rem 0;
-
-      span {
-        background: var(--primary-color);
-        color: var(--primary-color-text);
-        padding: 0.3rem 0.8rem;
-        border-radius: 20px;
-        font-size: 0.9rem;
-        font-weight: 500;
-      }
-    }
-
-    .project-buttons {
-      margin-top: auto;
-      display: flex;
-      gap: 0.5rem;
-
-      .btn {
-        align-self: flex-start;
-        font-weight: 500;
-      }
-    }
+    display: grid;
+    grid-template-columns: 42% 1fr;
+  }
+  .project-card img {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+@media (max-width: 700px) {
+  .project-card {
+    display: flex;
+  }
+  .project-card img {
+    height: auto;
+  }
+  .project-content {
+    padding: 22px;
+  }
+  .repo {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .repo svg {
+    grid-area: 1 / 2;
+  }
+  .repo span {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 530px) {
+  #projects .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
   }
 }

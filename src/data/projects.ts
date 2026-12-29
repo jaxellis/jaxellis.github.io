@@ -1,53 +1,74 @@
-export interface Project {
-  id: number;
+export const github = 'https://github.com/jaxellis';
+
+interface Project {
   title: string;
+  repo: string;
   description: string;
-  tech: string[];
-  demo?: string;
-  code: string;
 }
 
-export const projects: Project[] = [
+interface FeaturedProject extends Project {
+  image: string;
+  tech: string[];
+  demo?: string;
+}
+
+export const projects: FeaturedProject[] = [
   {
-    id: 1,
-    title: 'Steam Link App Opener',
-    description:
-      'Instantly open Steam Store/Community links in your Steam desktop app — with a customizable hotkey to bypass!',
-    tech: ['Userscript', 'JavaScript', 'Tampermonkey', 'Greasemonkey'],
-    code: 'https://github.com/jaxellis/Steam-Link-App-Opener',
-  },
-  {
-    id: 2,
     title: 'Steamy Cyanide',
+    repo: 'Steamy-Cyanide',
+    image: 'steam',
     description:
-      'Cyberpunk-inspired Steam theme featuring vibrant cyan accents on AMOLED black, with CSS customization and Steam Friends Patcher integration.',
-    tech: ['CSS', 'Steam UI', 'SFP', 'Theme Customization'],
-    code: 'https://github.com/jaxellis/Steamy-Cyanide',
+      'A customizable black theme for Steam with cyan accents across the Library, Store, and Friends & Chat.',
+    tech: ['CSS', 'JavaScript', 'Steam'],
   },
   {
-    id: 3,
+    title: 'Dune: Awakening Checklist',
+    repo: 'Dune-Awakening-Unique-Checklist',
+    image: 'dune',
+    description:
+      'Track collected schematics, find missing items, and plan your next trip across Arrakis.',
+    tech: ['JavaScript', 'Node.js', 'esbuild'],
+    demo: 'https://jaxellis.github.io/Dune-Awakening-Unique-Checklist/',
+  },
+  {
+    title: 'Video Compressor',
+    repo: 'Video-Compressor',
+    image: 'video',
+    description:
+      'A command-line tool that calculates the video bitrate needed to fit a file size limit.',
+    tech: ['Go', 'FFmpeg', 'CLI'],
+  },
+];
+
+export const otherProjects: Project[] = [
+  {
+    title: 'Steamy Injector',
+    repo: 'Steamy-Injector',
+    description:
+      'Apply CSS and JavaScript skins to Steam from the Windows system tray.',
+  },
+  {
+    title: 'Trio Device Control',
+    repo: 'Trio-Device-Control',
+    description:
+      'Manage cooling, lighting, and headset settings for select Corsair devices.',
+  },
+  {
+    title: 'Steam Link App Opener',
+    repo: 'Steam-Link-App-Opener',
+    description:
+      'Open Steam store and community links directly in the desktop app.',
+  },
+  {
+    title: 'IMDb Template Generator',
+    repo: 'Imdb_Template_Generator',
+    description:
+      'Turn movie information from the OMDb API into formatted BBCode for forums.',
+  },
+  {
     title: 'Replugged NSFW Badge',
+    repo: 'replugged-nsfw-badge',
     description:
-      "Brings mwittrien's beloved BetterNSFWTag to Replugged, slapping bold red warnings on NSFW channels so you never click into spicy zones by accident.",
-    tech: ['Javascript', 'React', 'Powercord API', 'Webpack'],
-    code: 'https://github.com/jaxellis/replugged-nsfw-badge',
-  },
-  {
-    id: 4,
-    title: 'IMDB Template Generator',
-    description:
-      'Generates customizable BBCode templates using IMDB data via OMDB API, available as a Python GUI app or JavaScript userscript. ',
-    tech: [
-      'Python',
-      'Tkinter',
-      'JavaScript',
-      'Userscript',
-      'OMDB API',
-      'IMDB',
-      'BBCode',
-      'Tampermonkey',
-      'Greasemonkey',
-    ],
-    code: 'https://github.com/jaxellis/Imdb_Template_Generator',
+      'Add a visible warning badge to age-restricted Discord channels.',
   },
 ];

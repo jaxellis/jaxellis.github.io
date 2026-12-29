@@ -1,22 +1,26 @@
-import React from 'react';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { socialLinks } from '../data/socials';
 
-const SocialLinks: React.FC = () => {
+export default function SocialLinks({ labels = false }) {
   return (
-    <div className={`social-links`}>
-      {socialLinks.map((social) => (
+    <div className="social-links">
+      {socialLinks.map(({ name, url, icon: Icon }) => (
         <a
-          key={social.name}
-          href={social.url}
+          key={name}
+          href={url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={social.name}
+          aria-label={name}
         >
-          <social.icon />
+          <Icon />
+          {labels && (
+            <>
+              {name}
+              <FiArrowUpRight />
+            </>
+          )}
         </a>
       ))}
     </div>
   );
-};
-
-export default SocialLinks;
+}

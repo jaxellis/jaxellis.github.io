@@ -1,56 +1,81 @@
-import React from 'react';
-import { projects } from '../data/projects';
+import Image from 'next/image';
+import { FiArrowUpRight, FiChevronDown, FiExternalLink } from 'react-icons/fi';
+import { FaGithub } from 'react-icons/fa6';
+import { projects, otherProjects, github } from '../data/projects';
 
-interface Project {
-  id: number;
-  title: string;
-  description: string;
-  tech: string[];
-  demo?: string;
-  code: string;
-}
-
-const Projects: React.FC = () => {
+export default function Projects() {
   return (
-    <section id="projects" className="section">
-      <div className="container">
-        <h2>Projects</h2>
-        <div className="projects-grid">
-          {projects.map((project: Project) => (
-            <div key={project.id} className="project-card">
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
-              <div className="tech-stack">
-                {project.tech.map((tech) => (
-                  <span key={tech}>{tech}</span>
+    <section className="container section" id="projects">
+      <div className="section-heading">
+        <h2>Selected projects</h2>
+        <a
+          href={github + '?tab=repositories'}
+          target="_blank"
+          rel="noreferrer"
+          className="all-projects"
+        >
+          View all on GitHub <FiArrowUpRight />
+        </a>
+      </div>
+      <div className="projects-grid">
+        {projects.map(({ repo, title, image, description, tech, demo }) => (
+          <article key={repo} className="project-card">
+            <Image
+              src={'/images/' + image + '.webp'}
+              alt=""
+              width={1024}
+              height={512}
+            />
+            <div className="project-content">
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <ul className="tags">
+                {tech.map((tool) => (
+                  <li key={tool}>{tool}</li>
                 ))}
-              </div>
-              <div className="project-buttons">
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn"
-                  >
-                    Demo
-                  </a>
-                )}
+              </ul>
+              <div className="project-links">
                 <a
-                  href={project.code}
+                  href={github + '/' + repo}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn"
+                  aria-label={'View ' + title + ' on GitHub'}
                 >
-                  Code
+                  <FaGithub /> GitHub <FiArrowUpRight />
                 </a>
+                {demo && (
+                  <a
+                    href={demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="demo"
+                  >
+                    Live site <FiExternalLink />
+                  </a>
+                )}
               </div>
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
+      <details>
+        <summary>
+          More projects <FiChevronDown />
+        </summary>
+        {otherProjects.map(({ title, repo, description }) => (
+          <a
+            className="repo"
+            key={repo}
+            href={github + '/' + repo}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <strong>{title}</strong>
+            <span>{description}</span>
+            <FiArrowUpRight />
+          </a>
+        ))}
+      </details>
     </section>
   );
-};
-
-export default Projects;
+}

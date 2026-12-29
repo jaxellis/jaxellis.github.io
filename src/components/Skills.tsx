@@ -1,34 +1,21 @@
-import React from 'react';
 import { skills } from '../data/skills';
 
-interface Skill {
-  id: number;
-  title: string;
-  items: string[];
-}
-
-const Skills: React.FC = () => {
+export default function Skills() {
   return (
-    <section id="skills" className="section">
-      <div className="container">
-        <h2>Skills</h2>
-        <div className="skills-grid">
-          {skills.map((skill: Skill) => (
-            <div key={skill.id} className="skill-card">
-              <h3>{skill.title}</h3>
-              <div className="skill-items">
-                {skill.items.map((item, index) => (
-                  <span key={index} className="skill-item">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+    <section className="container section split" id="skills">
+      <h2>Skills</h2>
+      <div className="skills-list">
+        {skills.map(({ title, items }) => (
+          <div key={title}>
+            <h3>{title}</h3>
+            <ul className="tags">
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );
-};
-
-export default Skills;
+}

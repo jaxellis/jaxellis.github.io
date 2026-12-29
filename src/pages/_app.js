@@ -1,10 +1,6 @@
-import { ThemeProvider } from '../context/ThemeContext';
+import '@fontsource-variable/geist';
 import '../styles/main.scss';
 
 export default function App({ Component, pageProps }) {
-  return (
-    <ThemeProvider>
-      <Component {...pageProps} />
-    </ThemeProvider>
-  );
+  return <Component {...pageProps} />;
 }

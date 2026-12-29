@@ -1,0 +1,145 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: min(63%, calc(50% + 210px));
+    background: var(--yourcolor);
+    mask: url('/images/wave.webp') right center / 100% 100% no-repeat;
+  }
+  .container {
+    display: flex;
+    align-items: center;
+    min-height: clamp(434px, min(37vw, 56vh), 540px);
+    padding-block: clamp(54px, 8vh, 84px);
+  }
+}
+h1 {
+  font-size: clamp(78px, 7.65vw, 112px);
+  font-weight: 660;
+  line-height: 1.02;
+  letter-spacing: -0.052em;
+  margin-left: -0.04em;
+  span {
+    color: var(--yourcolor);
+    margin-left: 0.018em;
+  }
+}
+.role {
+  font-size: clamp(30px, 2.85vw, 43px);
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  font-weight: 520;
+  color: var(--yourcolor);
+  margin-top: 13px;
+}
+.intro {
+  margin: 21px 0 33px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.39vw, 20px);
+  line-height: 1.6;
+  max-width: 25em;
+  text-wrap: balance;
+}
+.hero-actions,
+.social-links {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+.social-links {
+  color: var(--secondary);
+  a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 40px;
+  }
+  svg {
+    font-size: 23px;
+  }
+}
+.hero-actions .social-links {
+  gap: 23px;
+  &::before {
+    content: '';
+    background: var(--grey);
+    height: 28px;
+    width: 1px;
+  }
+}
+.primary {
+  background: var(--yourcolor);
+  color: var(--background-color);
+  &:hover {
+    color: var(--background-color);
+    background: color-mix(in srgb, var(--yourcolor) 76%, var(--text));
+    svg {
+      transform: translateY(2px);
+    }
+  }
+  svg {
+    transition: transform 0.18s;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero::before {
+    width: min(60%, calc(100% - 370px));
+    top: 9%;
+    bottom: 7%;
+  }
+  .intro {
+    max-width: 22em;
+  }
+}
+@media (max-width: 760px) {
+  .hero .container {
+    min-height: auto;
+    padding-block: 58px clamp(190px, 49vw, 280px);
+  }
+  .hero::before {
+    top: auto;
+    bottom: 2%;
+    width: 112%;
+    height: clamp(176px, 45vw, 255px);
+  }
+  h1 {
+    font-size: clamp(56px, 16vw, 86px);
+  }
+  .role {
+    font-size: clamp(26px, 6vw, 34px);
+    margin-top: 8px;
+  }
+  .intro {
+    margin: 18px 0 26px;
+    font-size: 16px;
+    max-width: 26em;
+    text-wrap: pretty;
+  }
+  .hero-actions {
+    gap: 17px;
+  }
+  .hero-actions .social-links {
+    gap: clamp(14px, 4vw, 23px);
+  }
+  .primary {
+    height: 46px;
+    font-size: 14px;
+    padding-inline: 16px;
+    gap: 10px;
+  }
+  .social-links svg {
+    font-size: 21px;
+  }
+}
+@media (max-width: 365px) {
+  .hero-actions .social-links::before {
+    display: none;
+  }
+  .hero-actions {
+    justify-content: space-between;
+  }
+}
