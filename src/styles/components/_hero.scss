@@ -6,19 +6,19 @@
     position: absolute;
     z-index: -1;
     inset: 0 0 0 auto;
-    width: min(63%, calc(50% + 210px));
+    width: min(63%, calc(50% + 17rem));
     background: var(--yourcolor);
     mask: url('/images/wave.webp') right center / 100% 100% no-repeat;
   }
   .container {
     display: flex;
     align-items: center;
-    min-height: clamp(434px, min(37vw, 56vh), 540px);
-    padding-block: clamp(54px, 8vh, 84px);
+    min-height: clamp(434px, min(37vw, 56vh), 32rem);
+    padding-block: clamp(3.375rem, 8vh, 5.25rem);
   }
 }
 h1 {
-  font-size: clamp(78px, 7.65vw, 112px);
+  font-size: clamp(4.875rem, 7.65vw, 8.25rem);
   font-weight: 660;
   line-height: 1.02;
   letter-spacing: -0.052em;
@@ -29,17 +29,17 @@ h1 {
   }
 }
 .role {
-  font-size: clamp(30px, 2.85vw, 43px);
+  font-size: clamp(1.875rem, 2.85vw, 3rem);
   line-height: 1.2;
   letter-spacing: -0.028em;
   font-weight: 520;
   color: var(--yourcolor);
-  margin-top: 13px;
+  margin-top: 0.8125rem;
 }
 .intro {
-  margin: 21px 0 33px;
+  margin: 1.3125rem 0 2.0625rem;
   color: var(--muted);
-  font-size: clamp(17px, 1.39vw, 20px);
+  font-size: clamp(1.0625rem, 1.39vw, 1.375rem);
   line-height: 1.6;
   max-width: 25em;
   text-wrap: balance;
@@ -47,7 +47,7 @@ h1 {
 .hero-actions,
 .social-links {
   display: flex;
-  gap: 26px;
+  gap: 1.625rem;
   align-items: center;
 }
 .social-links {
@@ -55,19 +55,19 @@ h1 {
   a {
     display: flex;
     align-items: center;
-    gap: 9px;
-    min-height: 40px;
+    gap: 0.5625rem;
+    min-height: 2.5rem;
   }
   svg {
-    font-size: 23px;
+    font-size: 1.4375rem;
   }
 }
 .hero-actions .social-links {
-  gap: 23px;
+  gap: 1.4375rem;
   &::before {
     content: '';
     background: var(--grey);
-    height: 28px;
+    height: 1.75rem;
     width: 1px;
   }
 }

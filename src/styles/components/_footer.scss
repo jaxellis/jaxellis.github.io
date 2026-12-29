@@ -2,14 +2,14 @@ footer {
   background: var(--foreground-color);
   border-top: 1px solid var(--grey);
   .section-heading {
-    padding-block: 70px;
+    padding-block: 4.375rem;
     margin: 0;
   }
   .social-links {
-    font-size: 16px;
+    font-size: 1rem;
     svg:last-child {
       color: var(--muted);
-      font-size: 16px;
+      font-size: 1rem;
     }
   }
 }
@@ -17,10 +17,10 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
+  gap: 0.875rem;
   border-top: 1px solid var(--grey);
-  padding-block: 28px;
-  font-size: 14px;
+  padding-block: 1.75rem;
+  font-size: 0.875rem;
   color: var(--muted);
   small {
     font-size: inherit;
@@ -28,7 +28,7 @@ footer {
   a {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.5rem;
   }
 }
 @media (max-width: 760px) {

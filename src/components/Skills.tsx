@@ -2,7 +2,7 @@ import { skills } from '../data/skills';
 
 export default function Skills() {
   return (
-    <section className="container section split" id="skills">
+    <section className="container section" id="skills">
       <h2>Skills</h2>
       <div className="skills-list">
         {skills.map(({ title, items }) => (
